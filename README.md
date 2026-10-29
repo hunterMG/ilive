@@ -1,5 +1,6 @@
 # iLive
 
+[![CI](https://github.com/hunterMG/ilive/actions/workflows/ci.yml/badge.svg)](https://github.com/hunterMG/ilive/actions/workflows/ci.yml)
 [![PyPI Version](https://img.shields.io/pypi/v/ilive?color=%2334D058)](https://pypi.org/project/ilive)
 [![PyPI Python Version](https://img.shields.io/pypi/pyversions/ilive?color=%2334D058)](https://pypi.org/project/ilive)
 
