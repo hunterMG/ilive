@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 
 [[package]]
@@ -205,7 +205,6 @@ wheels = [
 
 [[package]]
 name = "ilive"
-version = "2026.9.20"
 source = { editable = "." }
 dependencies = [
     { name = "pyexecjs" },

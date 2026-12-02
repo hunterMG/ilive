@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ilive"
-version = "2026.9.20"
+dynamic = ["version"]
 description = "iLive - Live stream recorder for AcFun, Bilibili, Douyu, and Kuaishou."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -38,6 +38,9 @@ Upstream = "https://github.com/nICEnnnnnnnLee/LiveRecorder"
 
 [project.scripts]
 ilive = "ilive.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ilive.version.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["ilive*"]
