@@ -66,6 +66,26 @@ Record a live from <https://live.bilibili.com/6>
 ilive bili 6
 ```
 
+#### Bilibili cookies
+Bilibili RAW (`qn=10000`) and other high-definition quality levels require a login cookie. When you are not logged in, or the cookie has expired, the server will only return the lowest quality level (usually `qn=150`).
+
+1. Log in to <https://www.bilibili.com>
+2. Open the target live room, for example <https://live.bilibili.com/6>
+3. Press F12 to open DevTools → Network → filter by `api.live.bilibili.com` → pick any request (such as `getRoomPlayInfo`) → copy the complete `Cookie` from Request Headers
+4. The cookie should contain at least `SESSDATA`, `buvid3`, `bili_jct`, and `DedeUserID`
+
+```bash
+export bl_cookie='SESSDATA=...; buvid3=...; bili_jct=...; DedeUserID=...'
+ilive -c "$bl_cookie" -q 10000 bili 6
+```
+
+You can verify whether the cookie is still valid with the following command (it should output `True`):
+```bash
+curl -s 'https://api.bilibili.com/x/web-interface/nav' -H "Cookie: $bl_cookie" \
+  | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['isLogin'])"
+```
+`SESSDATA` has its own expiration time. Once it expires, you need to log in again to obtain a new one; the program will show a prompt when it detects an expired cookie. Common quality levels: `80` Smooth, `150` High, `250` Ultra, `400` Full HD, `10000` RAW, `20000` 4K, `30000` Dolby.
+
 ### Example1
 Record a live from <https://www.douyu.com/593392>, correct the timestamp error and delete the origin files.
 ```
@@ -74,9 +94,6 @@ ilive -check -d douyu 593392
 **Notice**:The record on this site(douyu) uses PyExecJS.  
 You may need some extra installation about the JS Environment for linux OS.  
 Here’s the guide for [Node.js installation](https://github.com/nodesource/distributions)  
-
-
-**Notice**:You may need logged-in cookies to get high quality videos
 
 ### Example2
 Record a live from <https://live.kuaishou.com/u/ZFYS8888>, speicify the file name you want.
